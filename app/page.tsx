@@ -332,7 +332,7 @@ export default function Home() {
           <div className="safety-card">
             <span className="safety-icon">◉</span>
             <div><b>{phase.total ? "Solo durante la totalidad" : "Protege tus ojos"}</b><p>{phase.total ? "Puedes mirar sin filtro únicamente hasta C3. Sigue el aviso de voz." : "Usa gafas ISO 12312-2 en todas las fases parciales. Nunca uses gafas de sol, radiografías ni filtros caseros."}</p></div>
-            <a href="https://eclipses.ign.es/como-observar-los-eclipses.html" target="_blank" rel="noreferrer">Guía oficial ↗</a>
+            <a href="https://eclipses.ign.es/como-observar-eclipses.html" target="_blank" rel="noreferrer">Guía oficial ↗</a>
           </div>
         </div>
 
