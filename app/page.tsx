@@ -8,6 +8,7 @@ import {
   EclipseMomentKey,
   SOTO_FALLBACK,
 } from "./eclipse";
+import { moonOffsetPercent } from "./visualization";
 
 const DEFAULT_LOCATION = {
   name: "Soto del Henares · Torrejón de Ardoz",
@@ -278,7 +279,7 @@ export default function Home() {
   const eclipseProgress = data.moments.c1 && data.moments.c4
     ? Math.max(0, Math.min(1, (now - data.moments.c1) / (data.moments.c4 - data.moments.c1)))
     : 0;
-  const moonX = -194 + eclipseProgress * 388;
+  const moonOffset = moonOffsetPercent(eclipseProgress);
   const sourceLabel = sourceState === "loading" ? "Consultando IGN…" : data.source === "IGN" ? "Datos oficiales IGN" : "Cálculo NASA/GSFC";
 
   return (
@@ -341,7 +342,11 @@ export default function Home() {
           <div className={phase.total ? "eclipse-visual total" : "eclipse-visual"}>
             <div className="orbit-ring" />
             <div className="sun-disc" />
-            <div className="moon-disc" style={{ transform: `translate(calc(-50% + ${moonX}px), -50%)` }} />
+            <div
+              className="moon-disc"
+              data-offset={moonOffset.toFixed(3)}
+              style={{ transform: `translate(calc(-50% + ${moonOffset}%), -50%)` }}
+            />
             <div className="horizon"><i /></div>
           </div>
           <div className="sky-footer"><span><i className="sun-dot" /> Sol a {data.sunAltitude.toFixed(1)}°</span><span>Oeste · azimut {data.sunAzimuth.toFixed(0)}°</span></div>
