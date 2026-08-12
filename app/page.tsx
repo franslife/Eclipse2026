@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import {
   calculateIgn,
   calculateNasa,
@@ -308,7 +307,9 @@ export default function Home() {
       )}
 
       <aside className="author-signature" aria-label="Autor de la aplicación">
-        <Image src="/fran-gonzalez.png" alt="Fran Gonzalez" width={43} height={43} priority />
+        {/* Static Vercel build does not include the Next.js image runtime. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/fran-gonzalez.png" alt="Fran Gonzalez" width={43} height={43} />
         <span><small>Desarrollado por</small><strong>Fran Gonzalez</strong></span>
         <i aria-hidden="true">✦</i>
       </aside>
